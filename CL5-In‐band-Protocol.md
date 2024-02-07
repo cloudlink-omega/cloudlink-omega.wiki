@@ -9,10 +9,10 @@ The in-band WebRTC subprotocol that CL5 utilizes is defined as `clomega` (`RTCDa
 }
 ```
 
-## Disclaimers
-Due to the peer-to-peer nature of WebRTC, each connected peer will function as a message relay. Some messages may need to traverse between multiple clients to transmit your message. **Unless if you know what you are doing, it is not recommended that you send any sensitive or confidential data.**
+## Security concerns
+By default, CL5 is a peer-to-peer protocol. It is not wise to trust peers for sensitive data (e.g. private messages). To solve this, CL5 implements RSA or ECC/ECDH public-key cryptography. Upon connection, both peers will generate public key strings and share them. From there, they can safely communicate with each other, even if messages require relaying.  
 
-`TODO: consider public-key encryption?`
+`TODO: magic`
 
 ## Global messages
 ```js
@@ -23,11 +23,9 @@ Due to the peer-to-peer nature of WebRTC, each connected peer will function as a
 ```
 
 ## Private messages
-`TODO: consider public-key encryption?`
 ```js
 {
 	opcode: "pdata",
 	payload: { ... }, // Message data
-        recipient: string, // Peer ULID
 }
 ```
