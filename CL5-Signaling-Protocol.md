@@ -1,17 +1,14 @@
-# CL5 / CloudLink Omega Protocol
-All protocol messages are JSON-encoded text frames.
+# Signaling
+This section defines the various commands used for managing game lobbies and negotiating WebRTC connections (or preparing WebSocket Relays). All signaling messages are JSON-encoded text frames.
 ```js
 {
-	opcode: string, // See opcodes
+	opcode: string, // See signaling opcodes
 	payload: any, // By default, this will be nested JSON. Otherwise, this will be SDP offers/answers or ICE candidates.
 	origin: string, // ULID, defined server-side to identify relayed message's sender
 	recipient: string, // ULID, defined client-side to specify which peer to relay to
 	listener: string, // Optional, use to keep track of the server's responses to commands
 }
 ```
-
-# Signaling
-This section defines the various commands used for managing game lobbies and negotiating WebRTC connections (or preparing WebSocket Relays).
 
 ## URL
 To connect to a CL Omega signaling server, open a websocket connection using the following URL format:
