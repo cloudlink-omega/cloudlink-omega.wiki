@@ -1,5 +1,6 @@
 # Signaling
-This section defines the various commands used for managing game lobbies and negotiating WebRTC connections (or preparing WebSocket Relays). All signaling messages are JSON-encoded text frames.
+All signaling messages are JSON-encoded text frames.
+
 ```js
 {
 	opcode: string, // See signaling opcodes
