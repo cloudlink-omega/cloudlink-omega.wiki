@@ -100,7 +100,7 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 }
 ```
 
-### `V_OFFER`, `V_ANSWER`, `V_ICE` format
+## `V_OFFER`, `V_ANSWER`, `V_ICE` format
 These commands will share a similar format, and are implied secure unicast messages. When sending a message, you must specify `recipient`, as well as provide your `origin`. Providing `PKEY` before sending any of these is **required for security**.
 
 ```js
