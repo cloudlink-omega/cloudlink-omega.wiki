@@ -19,7 +19,7 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 	payload: {
 		algo: string, // "ECC" or "RSA"
 		key: string, // Public key string.
-	},
+	},## 
 	origin: string, // Your client ID, auto-provided by the extension
 	recipient: string, // Assumed broadcast if not specified.
 }
@@ -59,7 +59,7 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 ```
 
 ## `P_MSG`
-`P_MSG` is an implied secure unicast message, intended for sending messages to specific peers. If `PKEY` has been received, the payload should be decrypted by your session's private key.
+`P_MSG` is an implied secure unicast message, intended for sending messages to specific peers. **Providing `PKEY` before sending this message is required for security.**
 
 ```js
 {
@@ -71,7 +71,7 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 ```
 
 ## `P_VAR`
-`P_VAR` is an implied secure unicast message, intended for sending variables to specific peers. If `PKEY` has been received, the payload should be decrypted by your session's private key.
+`P_VAR` is an implied secure unicast message, intended for sending variables to specific peers. **Providing `PKEY` before sending this message is required for security.**
 
 ```js
 {
@@ -86,7 +86,7 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 ```
 
 ## `P_LIST`
-`P_LIST` is an implied secure unicast message, intended for sending networked lists to specific peers. If `PKEY` has been received, the payload should be decrypted by your session's private key.
+`P_LIST` is an implied secure unicast message, intended for sending networked lists to specific peers. **Providing `PKEY` before sending this message is required for security.**
 
 ```js
 {
@@ -100,13 +100,13 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 }
 ```
 
-## `V_OFFER`, `V_ANSWER`, `V_ICE` format
-These commands will share a similar format, and are implied secure unicast messages. When sending a message, you must specify `recipient`, as well as provide your `origin`. Providing `PKEY` before sending any of these is **required for security**.
+## `V_OFFER`, `V_ANSWER`, `V_ICE`
+These commands will share a similar format, and are implied secure unicast messages. When sending a message, you must specify `recipient`, as well as provide your `origin`. **Providing `PKEY` before sending any of these is required for security.**
 
 ```js
 {
 	opcode: "V_OFFER", // or V_ANSWER or V_ICE
-	payload: { . . . }, // Insert your encrypted Voice SDP offer/answer or Voice ICE candidate here. 
+	payload: { ... }, // Insert your encrypted Voice SDP offer/answer or Voice ICE candidate here. 
 	recipient: string, // Must be a valid ULID
 	origin: string, // Your client ID, auto-provided by the extension.
 }
