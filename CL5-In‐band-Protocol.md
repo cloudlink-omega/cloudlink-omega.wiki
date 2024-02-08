@@ -11,7 +11,7 @@ The in-band WebRTC data channel subprotocol that CL5 utilizes is defined as `clo
 
 ## `PKEY`
 `PKEY` is a unicast or broadcast packet that allows peers to anticipate encrypted private messages.
-Once a public key is sent, it is assumed that future secure message payloads from your peer will be encrypted.
+Once a public key is sent, it is expected that all secure message payloads are encrypted.
 
 ```js
 {
@@ -19,7 +19,7 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 	payload: {
 		algo: string, // "ECC" or "RSA"
 		key: string, // Public key string.
-	},## 
+	},
 	origin: string, // Your client ID, auto-provided by the extension
 	recipient: string, // Assumed broadcast if not specified.
 }
