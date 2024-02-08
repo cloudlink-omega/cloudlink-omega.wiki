@@ -34,15 +34,69 @@ Once a public key is sent, it is assumed that future secure message payloads fro
 }
 ```
 
+## `G_VAR`
+`G_VAR` is an implied insecure broadcast message, intended for sharing variables to all peers.
+```js
+{
+	opcode: "G_VAR",
+	payload: {
+		name: string,
+		data: { ... },
+	},
+}
+```
+
+## `G_LIST`
+`G_LIST` is an implied insecure broadcast message, intended for sharing networked lists to all peers.
+```js
+{
+	opcode: "G_LIST",
+	payload: {
+		name: string,
+		data: [...],
+	},
+}
+```
+
 ## `P_MSG`
 `P_MSG` is an implied secure unicast message, intended for sending messages to specific peers. If `PKEY` has been received, the payload should be decrypted by your session's private key.
 
 ```js
 {
 	opcode: "P_MSG",
-	payload: { ... }, // Message data
+	payload: { ... }, // Should be encrypted with peer's public key, decrypted by the peer's private key.
 	origin: string, // Your client ID, auto-provided by the extension
-	recipient: string, // Assumed broadcast if not specified.
+	recipient: string, // Required
+}
+```
+
+## `P_VAR`
+`P_VAR` is an implied secure unicast message, intended for sending variables to specific peers. If `PKEY` has been received, the payload should be decrypted by your session's private key.
+
+```js
+{
+	opcode: "P_VAR",
+	payload: {
+		name: string,
+		data: { ... },
+	}, // Should be encrypted with peer's public key, decrypted by the peer's private key.
+	origin: string, // Your client ID, auto-provided by the extension
+	recipient: string, // Required
+}
+```
+
+## `P_LIST`
+`P_LIST` is an implied secure unicast message, intended for sending networked lists to specific peers. If `PKEY` has been received, the payload should be decrypted by your session's private key.
+
+```js
+{
+	opcode: "P_LIST",
+	payload: {
+		name: string,
+		data: [ ... ],
+	}, // Should be encrypted with peer's public key, decrypted by the peer's private key.
+	origin: string, // Your client ID, auto-provided by the extension
+	recipient: string, // Required
 }
 ```
 
@@ -52,7 +106,7 @@ These commands will share a similar format, and are implied secure unicast messa
 ```js
 {
 	opcode: "V_OFFER", // or V_ANSWER or V_ICE
-	payload: { . . . }, // Insert your Voice SDP offer/answer or Voice ICE candidate here
+	payload: { . . . }, // Insert your encrypted Voice SDP offer/answer or Voice ICE candidate here. 
 	recipient: string, // Must be a valid ULID
 	origin: string, // Your client ID, auto-provided by the extension.
 }
@@ -65,7 +119,11 @@ These commands will share a similar format, and are implied secure unicast messa
 |--------|-------------|
 | PKEY | Public key for payload encryption. |
 | G_MSG | An implied multicast message. |
+| G_VAR | An implied multicast variable. |
+| G_LIST | An implied multicast networked list. |
 | P_MSG | An implied unicast message. |
+| P_VAR | An implied unicast variable. |
+| P_LIST | An implied unicast networked list. |
 | RING | Request to open a voice chat. |
 | PICKUP | Accept an incoming voice chat. |
 | HANGUP | Reject an incoming voice chat / gracefully close voice chat. |
