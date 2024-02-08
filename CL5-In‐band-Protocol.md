@@ -118,12 +118,12 @@ These commands will share a similar format, and are implied secure unicast messa
 | Opcode | Description |
 |--------|-------------|
 | PKEY | Public key for payload encryption. |
-| G_MSG | An implied multicast message. |
-| G_VAR | An implied multicast variable. |
-| G_LIST | An implied multicast networked list. |
-| P_MSG | An implied unicast message. |
-| P_VAR | An implied unicast variable. |
-| P_LIST | An implied unicast networked list. |
+| G_MSG | An implied insecure multicast message. |
+| G_VAR | An implied insecure multicast variable. |
+| G_LIST | An implied insecure multicast networked list. |
+| P_MSG | An implied secure unicast message. |
+| P_VAR | An implied secure unicast variable. |
+| P_LIST | An implied secure unicast networked list. |
 | RING | Request to open a voice chat. |
 | PICKUP | Accept an incoming voice chat. |
 | HANGUP | Reject an incoming voice chat / gracefully close voice chat. |
