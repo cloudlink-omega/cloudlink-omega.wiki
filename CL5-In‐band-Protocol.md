@@ -13,7 +13,7 @@ The in-band WebRTC data channel subprotocol that CL5 utilizes is defined as `clo
 `PKEY` is a unicast or broadcast packet that allows peers to anticipate encrypted private messages.
 Once a public key is sent, it is expected that all secure message payloads are encrypted.
 
-For secure message encryption CL5 utilizes ECDH P-256 with AES-GCM. Public keys are based on SPKI w/ base64-encoding.
+For secure message encryption, CL5 utilizes ECDH-AES-256-GCM cryptography. Public keys are based on SPKI-BASE64.
 
 ```js
 {
