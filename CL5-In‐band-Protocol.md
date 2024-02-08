@@ -24,6 +24,20 @@ For secure message encryption, CL5 utilizes ECDH-P256-AES-GCM cryptography. Publ
 }
 ```
 
+## `DISCOVER`
+`DISCOVER` is sent from the host to other peers in the event that a lobby has multiple peers. After DISCOVER is sent, the recipient peer will use the host to relay `D_OFFER`, `D_ANSWER`, and `D_ICE`.
+```js
+{
+	opcode: "DISCOVER",
+	payload: {
+		user: string, // Peer username
+		id: string, // Peer ID
+	},
+	origin: string, // Your client ID, auto-provided by the extension
+	recipient: string, // Required
+}
+```
+
 ## `G_MSG`
 `G_MSG` is an implied insecure broadcast message, intended for sharing messages to all peers.
 ```js
@@ -99,12 +113,15 @@ For secure message encryption, CL5 utilizes ECDH-P256-AES-GCM cryptography. Publ
 }
 ```
 
-## `V_OFFER`, `V_ANSWER`, `V_ICE`
+## `V_OFFER`, `V_ANSWER`, `V_ICE`, `D_OFFER`, `D_ANSWER`, `D_ICE`
 These commands will share a similar format, and are implied secure unicast messages. When sending a message, you must specify `recipient`, as well as provide your `origin`. **Providing `PKEY` before sending any of these is required for security.**
+
+`V_OFFER`, `V_ANSWER`, `V_ICE` - Used for voice chat signaling.
+`D_OFFER`, `D_ANSWER`, `D_ICE` - Used for DISCOVER.
 
 ```js
 {
-	opcode: "V_OFFER", // or V_ANSWER or V_ICE
+	opcode: "V_OFFER",
 	payload: { ... }, // Insert your encrypted Voice SDP offer/answer or Voice ICE candidate here. 
 	recipient: string, // Must be a valid ULID
 	origin: string, // Your client ID, auto-provided by the extension.
@@ -117,6 +134,7 @@ These commands will share a similar format, and are implied secure unicast messa
 | Opcode | Description |
 |--------|-------------|
 | PKEY | Public key for payload encryption. |
+| DISCOVER | Used to make a peer aware of other peers in a lobby. |
 | G_MSG | An implied insecure multicast message. |
 | G_VAR | An implied insecure multicast variable. |
 | G_LIST | An implied insecure multicast networked list. |
@@ -129,3 +147,6 @@ These commands will share a similar format, and are implied secure unicast messa
 | V_OFFER | Relay a voice chat SDP offer to a peer. |
 | V_ANSWER | Relay a voice chat SDP answer to a peer. |
 | V_ICE | Relay voice chat ICE candidates to a peer. |
+| D_OFFER | Relay a DISCOVER SDP offer to a peer. |
+| D_ANSWER | Relay a DISCOVER SDP answer to a peer. |
+| D_ICE | Relay DISCOVER ICE candidates to a peer. |
