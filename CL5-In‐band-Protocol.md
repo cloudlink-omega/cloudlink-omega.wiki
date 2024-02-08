@@ -1,5 +1,5 @@
 # In-band protocol
-The in-band WebRTC subprotocol that CL5 utilizes is defined as `clomega` (`RTCDataChannel.protocol` property). All messages are JSON-encoded and follow a similar schema to CL5's signaling spec: 
+The in-band WebRTC data channel subprotocol that CL5 utilizes is defined as `clomega` (`RTCDataChannel.protocol` property). All messages are JSON-encoded and follow a similar schema to CL5's signaling spec: 
 ```js
 {
 	opcode: string, // See in-band opcodes
