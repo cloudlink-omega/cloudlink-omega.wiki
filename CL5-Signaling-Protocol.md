@@ -11,6 +11,9 @@ All signaling messages are JSON-encoded text frames.
 }
 ```
 
+## Encryption support
+CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE64. If a command specifies `pubkey` in it's payload, this will be your SPKI-BASE64 public key. When peers connect to each other, they can share their public keys and negotiate encrypted secure messages.
+
 ## URL
 To connect to a CL Omega signaling server, open a websocket connection using the following URL format:
 `wss://omega.mikedev101.cc/api/v0/signaling?ugi={ugi}`
@@ -64,6 +67,7 @@ Send this message to the server to create a game host.
 		allow_peers_to_claim_host: bool, // False - Server will decide the new host. True - Peers will decide who becomes host
 		max_peers: int, // set to 0 for unlimited peers
 		password: string, // Prevent access to your room with a password. Set to an empty string to allow any peer to join.
+		pubkey: string, // Optional, Used for message encryption. 
 	},
 }
 ```
@@ -76,6 +80,7 @@ Send this message to the server to join a game host.
 	payload: {
 		lobby_id: string, // Name of your lobby you want to join
 		password: string, // Optional. Server will respond with PASSWORD_REQUIRED if blank and the room is configured for a password.
+ 		pubkey: string, // Optional, Used for message encryption. 
 	},
 }
 ```
@@ -90,6 +95,7 @@ This message is broadcasted to all peers waiting for a host.
 		id: string, // ULID of the host
 		user: string, // gamertag of the host
 		lobby_id: string, // lobby ID the host has created
+		pubkey: string, // Shared PKEY value (if provided in CONFIG_HOST)
 	},
 }
 ```
@@ -101,8 +107,9 @@ This message is sent to a host when a client wishes to connect to your lobby.
 {
 	opcode: "NEW_PEER",
 	payload: {
-		id: string // ULID of the peer
-		user: string // gamertag of the peer
+		id: string, // ULID of the peer
+		user: string, // gamertag of the peer
+		pubkey: string, // Shared PKEY value (if provided in CONFIG_PEER)
 	},
 }
 ```
@@ -114,9 +121,10 @@ This message is sent when the server has made a peer the new host of a lobby.
 {
 	opcode: "HOST_RECLAIM",
 	payload: {
-		id: string // ULID of the peer
-		user: string // gamertag of the host
-		lobby_id: string // The lobby ID the peer has been made the host on
+		id: string, // ULID of the peer turned into host
+		user: string, // Username of the peer turned into host
+		lobby_id: string, // The lobby ID the peer has been made the host on
+		pubkey: string, // Shared PKEY value (if provided in CONFIG_PEER)
 	},
 }
 ```
@@ -127,9 +135,27 @@ These commands will share a similar format. When sending a message, you must spe
 ```js
 {
 	opcode: "MAKE_OFFER", // or MAKE_ANSWER or ICE
-	payload: { . . . }, // Insert your SDP offer/answer or ICE candidate here
+	payload: {
+		type: int, // 0 - data, 1 - voice
+                contents: string, // SDP offer/answer or ICE candidate
+        },
 	recipient: string, // Must be a valid ULID
 	origin: string, // Do not set manually, defined by the server.
+}
+```
+
+## `DISCOVER`
+`DISCOVER` is sent from the host to other peers in the event that a lobby has multiple peers. After DISCOVER is sent, the peer will use the signaling backend to relay offers, answers, and ICE.
+```js
+{
+	opcode: "DISCOVER",
+	payload: {
+		user: string, // Peer username
+		id: string, // Peer ID
+		pubkey: string, // Peer public key (if configured)
+	},
+	origin: string, // Your client ID, auto-provided by the extension
+	recipient: string, // Required
 }
 ```
 
@@ -141,6 +167,7 @@ These commands will share a similar format. When sending a message, you must spe
 | INIT | Authenticates the connection given a valid login token. |
 | INIT_OK | Returns game info and username data upon successful login. |
 | VIOLATION | Protocol exception. |
+| DISCOVER | Used to make a peer aware of other peers in a lobby. |
 | WARNING | Generic warning message. |
 | CONFIG_REQUIRED | Warning message when you haven't sent the INIT command. |
 | KEEPALIVE | Ping/pong. |
