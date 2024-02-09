@@ -89,7 +89,7 @@ Send this message to the server to join a game host.
 ```
 
 ### `NEW_HOST` format
-This message is broadcasted to all peers waiting for a host.
+When a public lobby is created, this message is broadcasted to all peers. Functionally similar to `ANTICIPATE`.
 
 ```js
 {
@@ -152,7 +152,7 @@ These commands will share a similar format. When sending a message, you must spe
 
 
 ### `ANTICIPATE`
-`ANTICIPATE` is sent from the server to existing peers in the event that a lobby will receive a new peer. After `ANTICIPATE` is sent, the existing peers must prepare to accept an incoming connection.
+`ANTICIPATE` is sent from the server to existing peers in the event that a lobby will receive a new peer, or when connecting to a lobby host. After `ANTICIPATE` is sent, the existing peers must prepare to accept an incoming connection.
 ```js
 {
 	opcode: "ANTICIPATE",
