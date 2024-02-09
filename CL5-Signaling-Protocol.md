@@ -150,8 +150,23 @@ These commands will share a similar format. When sending a message, you must spe
 }
 ```
 
-## `DISCOVER`
-`DISCOVER` is sent from the host to other peers in the event that a lobby has multiple peers. After DISCOVER is sent, the receiving peer will use the signaling backend to relay offers, answers, and ICE to the advertised peer.
+
+### `ANTICIPATE`
+`ANTICIPATE` is sent from the server to existing peers in the event that a lobby will receive a new peer. After `ANTICIPATE` is sent, the existing peers must prepare to accept an incoming connection.
+```js
+{
+	opcode: "ANTICIPATE",
+	payload: {
+		user: string, // Peer username
+		id: string, // Peer ID
+		pubkey: string, // Peer public key (if configured)
+	},
+}
+```
+
+### `DISCOVER`
+`DISCOVER` is sent from the server to new peers in the event that a lobby has multiple existing peers. After `DISCOVER` is sent, the new peer will use the signaling backend to relay offers, answers, and ICE to all existing peers.
+
 ```js
 {
 	opcode: "DISCOVER",
@@ -163,7 +178,9 @@ These commands will share a similar format. When sending a message, you must spe
 }
 ```
 
-## `LOBBY_CLOSE`
+### `LOBBY_CLOSE`
+This message is sent to all clients, regardless of being part of the lobby or not. This lets peers know that the lobby has been shut down, and are expected to disconnect from the server and eachother.
+
 ```js
 {
 	opcode: "LOBBY_CLOSE",
@@ -179,7 +196,8 @@ These commands will share a similar format. When sending a message, you must spe
 | INIT | Authenticates the connection given a valid login token. |
 | INIT_OK | Returns game info and username data upon successful login. |
 | VIOLATION | Protocol exception. |
-| DISCOVER | Used to make a peer aware of other peers in a lobby. |
+| ANTICIPATE | Used to notify existing peers that a new peer will begin connecting. |
+| DISCOVER | Used to notify a new peer of existing peers for connecting. |
 | WARNING | Generic warning message. |
 | CONFIG_REQUIRED | Warning message when you haven't sent the INIT command. |
 | KEEPALIVE | Ping/pong. |
