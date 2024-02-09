@@ -27,7 +27,7 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 {
 	opcode: "G_VAR",
 	payload: {
-		name: string,
+		name: string, // Name of the variable to update.
 		data: { ... },
 	},
 }
@@ -39,7 +39,7 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 {
 	opcode: "G_LIST",
 	payload: {
-		name: string,
+		name: string, // Name of the networked list to update.
 		data: [...],
 	},
 }
@@ -64,9 +64,9 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 {
 	opcode: "P_VAR",
 	payload: {
-		name: string,
-		data: { ... },
-	}, // Should be encrypted with peer's public key.
+		name: string, // Name of the variable to update.
+		data: { ... }, // Should be encrypted with peer's public key.
+	}, 
 	origin: string, // Your client ID, auto-provided by the extension
 	recipient: string, // Required
 }
@@ -79,9 +79,9 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 {
 	opcode: "P_LIST",
 	payload: {
-		name: string,
-		data: [ ... ],
-	}, // Should be encrypted with peer's public key.
+		name: string, // Name of the networked list to update.
+		data: [ ... ], // Should be encrypted with peer's public key.
+	},
 	origin: string, // Your client ID
 	recipient: string, // Required
 }
