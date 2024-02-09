@@ -9,6 +9,9 @@ The in-band WebRTC data channel subprotocol that CL5 utilizes is defined as `clo
 }
 ```
 
+## Encryption support
+CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE64. As specified in the signaling protocol spec, this is an optional (but recommended) feature to specify when configuring your session as a lobby host or peer. **If a public key wasn't specified during setup, it is not recommended to use `P_MSG`, `P_VAR` or `P_LIST`.**
+
 ## `G_MSG`
 `G_MSG` is an implied insecure broadcast message, intended for sharing messages to all peers.
 ```js
