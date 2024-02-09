@@ -13,7 +13,7 @@ All signaling messages are JSON-encoded text frames.
 
 ## URL
 To connect to a CL Omega signaling server, open a websocket connection using the following URL format:
-`wss://the.server.tld:port/api/v0/signaling?ugi={ugi}`
+`wss://omega.mikedev101.cc/api/v0/signaling?ugi={ugi}`
 > `ugi` - Unique Game Identifier. Used to specify which game to connect to.
 
 ## Commands
