@@ -32,6 +32,7 @@ For secure message encryption, CL5 utilizes ECDH-P256-AES-GCM cryptography. Publ
 	payload: {
 		user: string, // Peer username
 		id: string, // Peer ID
+		pubkey: string, // Peer public key (PKEY must be set beforehand or DISCOVER won't work)
 	},
 	origin: string, // Your client ID, auto-provided by the extension
 	recipient: string, // Required
