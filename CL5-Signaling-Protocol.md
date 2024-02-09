@@ -157,6 +157,14 @@ These commands will share a similar format. When sending a message, you must spe
 }
 ```
 
+## `LOBBY_CLOSE`
+```js
+{
+	opcode: "LOBBY_CLOSE",
+	payload: string, // Lobby ID
+}
+```
+
 ## Opcodes
 `opcode` is a string that represents one of the following message states:
 
