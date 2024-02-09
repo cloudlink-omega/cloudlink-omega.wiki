@@ -5,7 +5,10 @@ All signaling messages are JSON-encoded text frames.
 {
 	opcode: string, // See signaling opcodes
 	payload: any, // By default, this will be nested JSON. Otherwise, this will be SDP offers/answers or ICE candidates.
-	origin: string, // ULID, defined server-side to identify relayed message's sender
+	origin: {
+		id: string, // Username
+		user: string, // ULID
+	}, 
 	recipient: string, // ULID, defined client-side to specify which peer to relay to
 	listener: string, // Optional, use to keep track of the server's responses to commands
 }
@@ -140,7 +143,10 @@ These commands will share a similar format. When sending a message, you must spe
                 contents: string, // SDP offer/answer or ICE candidate
         },
 	recipient: string, // Must be a valid ULID
-	origin: string, // Do not set manually, defined by the server.
+	origin: {
+		id: string, // Username
+		user: string, // ULID
+	}, // Set by the server, do not manually specify.
 }
 ```
 
