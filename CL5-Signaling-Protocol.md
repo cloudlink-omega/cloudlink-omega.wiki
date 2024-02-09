@@ -145,7 +145,7 @@ These commands will share a similar format. When sending a message, you must spe
 ```
 
 ## `DISCOVER`
-`DISCOVER` is sent from the host to other peers in the event that a lobby has multiple peers. After DISCOVER is sent, the peer will use the signaling backend to relay offers, answers, and ICE.
+`DISCOVER` is sent from the host to other peers in the event that a lobby has multiple peers. After DISCOVER is sent, the receiving peer will use the signaling backend to relay offers, answers, and ICE to the advertised peer.
 ```js
 {
 	opcode: "DISCOVER",
@@ -154,8 +154,6 @@ These commands will share a similar format. When sending a message, you must spe
 		id: string, // Peer ID
 		pubkey: string, // Peer public key (if configured)
 	},
-	origin: string, // Your client ID, auto-provided by the extension
-	recipient: string, // Required
 }
 ```
 
