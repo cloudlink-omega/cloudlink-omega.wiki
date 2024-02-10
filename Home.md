@@ -1,3 +1,3 @@
-Welcome to CloudLink Omega!
+# Welcome!
 
-This Wiki page outlines the documentation for the CL5 protocol and CL Omega service APIs.
+This wiki provides documentation regarding the CL5 protocol, the CL Omega service APIs, and the Scratch extension to utilize the two.
