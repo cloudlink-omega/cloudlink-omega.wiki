@@ -202,10 +202,6 @@ This message is sent to all clients, regardless of being part of the lobby or no
 | CONFIG_REQUIRED | Warning message when you haven't sent the INIT command. |
 | KEEPALIVE | Ping/pong. |
 | RELAY_OK | Generic success code for MAKE_OFFER, MAKE_ANSWER, and ICE. |
-| ALREADY_HOST | Warning message when trying to use CONFIG_HOST more than once. |
-| ALREADY_PEER | Warning message when trying to use CONFIG_PEER more than once. |
-| NOT_PEER | Warning message when trying to use MAKE_ANSWER as a host (should be a peer). |
-| NOT_HOST | Warning message when trying to use MAKE_OFFER as a peer (should be a host). |
 | SESSION_EXISTS | Warning message when trying to login to the same account on more than once device or attempting to reuse INIT command. |
 | TOKEN_INVALID | Warning message when the provided token in INIT is invalid. |
 | TOKEN_ORIGIN_MISMATCH | Warning message when the provided token is used on a different website than it was generated for. |
