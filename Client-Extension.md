@@ -1,6 +1,3 @@
-# Extension
-This is a brief, *work-in-progress* guide on using the extension. **Please be aware that CL Omega is still under development, and the extension may change over time.**
-
 ## Loading the extension
 1. Download the latest copy of the client extension [here.](https://github.com/MikeDev101/cloudlink-omega/blob/0.1.0/client/cloudlinkomega_turbowarp.js)
 2. Open [Turbowarp Editor.](https://turbowarp.org/editor) (**Turbowarp Desktop is currently NOT supported**)
@@ -18,6 +15,12 @@ This is a brief, *work-in-progress* guide on using the extension. **Please be aw
 
 5. Click load. You're done!
 
+# CLΩ Blocks
+
+![CLΩ Banner](https://github.com/MikeDev101/cloudlink-omega/assets/12957745/b97c87dd-d29a-48ed-ab9d-3c4ea85f426c)
+
+This category of blocks is used to access the CLΩ service.
+
 ## How to register an account
 To register an account, use this block:
 
@@ -32,20 +35,10 @@ To register an account, use this block:
 **Run the block, and check the inspect console for results.**
 
 ## How to connect and login
-To login using your credentials you'll need to connect to a game and use the login block:
+TODO: update
 
-![connect and login blocks](https://github.com/MikeDev101/cloudlink-omega/assets/12957745/8a311ea7-a0bd-4a99-bc3d-016eb445f4db)
+# CL5 Blocks
 
-...fill in the parameters accordingly (*Provided game is a test game ID*).
+![CL5 Banner](https://github.com/MikeDev101/cloudlink-omega/assets/12957745/d50322d0-8d8e-4a38-b640-22dfd4f69aa0)
 
-**Check the inspect console for results.**
-
-Upon successful login, you will be provided with a session token that can be read from this block:
-
-![session token block](https://github.com/MikeDev101/cloudlink-omega/assets/12957745/7a8f16ea-3254-44f5-afb2-687807cef029)
-
-At any time, you can disconnect and reconnect without needing to re-login by using the token authentication block:
-
-![login with token block](https://github.com/MikeDev101/cloudlink-omega/assets/12957745/54162c17-d6a4-4738-a690-77328c095ff1)
-
-You can save/load the session token any way you like (*Try to keep it safe!*). **Just be aware that the token will expire after 24 hours.**
+These blocks are used for connecting to players. It can be used independently of the CLΩ service.
