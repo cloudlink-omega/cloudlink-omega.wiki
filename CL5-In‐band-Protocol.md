@@ -4,8 +4,6 @@ The in-band WebRTC data channel subprotocol that CL5 utilizes is defined as `clo
 {
 	opcode: string, // See in-band opcodes
 	payload: any, // Message data
-        recipient: string, // Peer ULID.
-	listener: string, // Optional, use to keep track of in-band replies
 }
 ```
 
@@ -52,8 +50,6 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 {
 	opcode: "P_MSG",
 	payload: { ... }, // Should be encrypted with peer's public key.
-	origin: string, // Your client ID, auto-provided by the extension
-	recipient: string, // Required
 }
 ```
 
@@ -66,9 +62,7 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 	payload: {
 		name: string, // Name of the variable to update.
 		data: { ... }, // Should be encrypted with peer's public key.
-	}, 
-	origin: string, // Your client ID, auto-provided by the extension
-	recipient: string, // Required
+	}
 }
 ```
 
@@ -81,9 +75,21 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 	payload: {
 		name: string, // Name of the networked list to update.
 		data: [ ... ], // Should be encrypted with peer's public key.
-	},
-	origin: string, // Your client ID
-	recipient: string, // Required
+	}
+}
+```
+
+## `NEWCHAN`
+`NEWCHAN` is used to negotiate a new data channel with custom preferences.
+
+```js
+{
+	opcode: "NEWCHAN",
+	payload: {
+		name: string, // Name of the new channel to create.
+		ordered: bool, // If true, the channel will favor reliability and stability over speed, and vice-versa.
+                id: int, // Auto-incremented by both peers. The `default` channel will start with 0. Either peer must increment this number by 1.
+	}
 }
 ```
 
@@ -101,3 +107,4 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 | RING | Request to open a voice chat. |
 | PICKUP | Accept an incoming voice chat. |
 | HANGUP | Reject an incoming voice chat / gracefully close voice chat. |
+| NEWCHAN | Open a new data channel with custom arguments. |
